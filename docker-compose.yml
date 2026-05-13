@@ -1,0 +1,12 @@
+services:
+  mp4-to-gif:
+    build: .
+    container_name: mp4-to-gif
+    restart: unless-stopped
+    ports:
+      - "8787:8080"
+    environment:
+      MAX_UPLOAD_MB: "500"
+      CONVERT_TIMEOUT_SECONDS: "900"
+    volumes:
+      - ./data:/app/data
